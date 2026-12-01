@@ -1,0 +1,38 @@
+name: Build PZ28 PowerPoint
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "tools/build_pz28_presentation.py"
+      - ".github/workflows/build-presentation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PowerPoint generator
+        run: python -m pip install python-pptx==1.0.2
+      - name: Generate 8-slide deck
+        run: python tools/build_pz28_presentation.py
+      - name: Commit presentation file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add PZ28_Bolgova_Engineering_Defense.pptx
+          if git diff --cached --quiet; then
+            echo "Presentation is already up to date"
+          else
+            git commit -m "[pptx-build] Add PZ28 PowerPoint presentation"
+            git push
+          fi
