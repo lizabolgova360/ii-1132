@@ -60,6 +60,7 @@
 <script>
 "use strict";
 const limits={q:1000000,B:10000,b:10000,h:1000,vlim:100};
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwN8Mv8tP2uxzl-3aaJjgRQu8yEWpmOem-oFec6UVApdp5U-G9oMzQ_i2g2FwhhuEVY/exec";
 let last=null;
 const el=id=>document.getElementById(id);
 function n(id,label){
@@ -89,11 +90,11 @@ function calc(){
  '<div class="metric"><div class="mlabel">Площадь живого сечения</div><div class="value">'+fmt(A)+' <small>м²</small></div></div><div class="metric"><div class="mlabel">Допускаемая скорость</div><div class="value">'+fmt(vlim)+' <small>м/с</small></div></div></div>'+
  '<h3>Ход вычислений</h3><table><tr><td>Aжив = h × (B + b) / 2</td><td>'+fmt(A)+' м²</td></tr><tr><td>Vср = Q / Aжив</td><td>'+fmt(q)+' / '+fmt(A)+' = '+fmt(V)+' м/с</td></tr><tr><td>Aтр = Q / Vдоп</td><td>'+fmt(required)+' м²</td></tr><tr><td>'+(over?"Недостающая площадь":"Запас по скорости")+'</td><td>'+(over?fmt(deficit)+" м²":fmt(Math.abs(reserve),1)+"%")+'</td></tr></table>'+
  '<div class="diagram"><b style="font-size:11px">Схема живого сечения</b>'+draw(B,b,h)+'</div><p class="source"><b>Грунт и источник Vдоп:</b> '+esc(soil)+'. Значение введено пользователем, автоматически не выбиралось.</p>'+
- '<div class="save"><h3>Сохранение в Google Sheets</h3><p>Вставьте URL развёрнутого веб-приложения Apps Script (оканчивается на /exec). Код — в файле Code.gs.</p><div class="save-row"><input id="url" type="url" placeholder="https://script.google.com/macros/s/.../exec" aria-label="URL Apps Script"><button class="primary" id="save" type="button">Сохранить</button></div><div class="msg" id="msg" role="status">Сначала разверните Apps Script для своей таблицы.</div></div>';
+ '<div class="save"><h3>Сохранение в Google Sheets</h3><p>Подключение к твоей Google Таблице уже настроено. Нажми кнопку, чтобы отправить текущий расчёт.</p><div class="save-row"><button class="primary" id="save" type="button">Сохранить в Google Sheets</button></div><div class="msg" id="msg" role="status">Таблица подключена.</div></div>';
  el("save").addEventListener("click",save); 
 }
 async function save(){
- if(!last)return;const url=el("url").value.trim(),msg=el("msg"),btn=el("save");
+ if(!last)return;const url=SCRIPT_URL,msg=el("msg"),btn=el("save");
  if(!/^https:\/\/script\.google\.com\/macros\/s\/[^\s]+\/exec$/.test(url)){msg.textContent="Введите URL Apps Script, заканчивающийся на /exec.";return;}
  const payload={variant:"05",student:"Болгова Елизавета",toolName:"Скорость потока и укрепление русла",inputs:{flow_m3_s:last.q,top_width_m:last.B,bottom_width_m:last.b,mean_depth_m:last.h,allowable_speed_m_s:last.vlim,soil_and_source:last.soil,live_area_m2:last.A},results:{average_speed_m_s:last.V,allowable_speed_m_s:last.vlim,condition_passed:last.V<=last.vlim,required_area_m2:last.q/last.vlim},conclusion:last.V<=last.vlim?"Проверяемое условие по средней скорости выполнено":"Требуется рассмотреть укрепление русла или изменение гидравлического решения",warnings:"Учебная предварительная проверка; не заменяет полный расчёт мостового перехода."};
  btn.disabled=true;msg.textContent="Передаю запрос…";
