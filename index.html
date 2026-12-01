@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12243a">
+<title>ГидроКонтроль — вариант 05</title>
+<style>
+:root{--ink:#17283b;--muted:#66788d;--line:#dce5ed;--blue:#176b87;--cyan:#51bfd0;--green:#167558;--red:#b43c47;--bg:#f2f6f9;--paper:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header{background:#12243a;color:white;padding:18px 5vw;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:850;letter-spacing:.08em}.subtop{font-size:12px;color:#b8cbd9;text-align:right}main{max-width:1180px;margin:auto;padding:34px 22px 55px}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:850}h1{font-size:clamp(28px,4vw,43px);line-height:1.07;letter-spacing:-.04em;margin:9px 0}.intro{color:var(--muted);max-width:720px;line-height:1.6;font-size:14px}.variant{display:inline-block;margin-top:8px;padding:8px 13px;border-radius:20px;background:#e6f3f6;color:var(--blue);font-size:12px;font-weight:850}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start;margin-top:25px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px #18344d0d;overflow:hidden}.head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.head h2{margin:0;font-size:17px}.step{font-size:10px;color:var(--muted);font-weight:850;letter-spacing:.13em}.body{padding:21px 22px}.section{font-size:11px;font-weight:850;letter-spacing:.1em;color:#3b5d74;text-transform:uppercase;margin:2px 0 14px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field.full{grid-column:1/-1}label{display:flex;justify-content:space-between;gap:7px;font-size:12px;font-weight:750;margin-bottom:6px}.unit{font-size:10px;color:var(--muted);white-space:nowrap}input{width:100%;height:44px;border:1px solid #cbd9e3;border-radius:9px;padding:0 12px;font:inherit;font-size:14px;background:#fbfdff;outline:0}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #176b871b}input[aria-invalid=true]{border-color:var(--red)}.hint{color:#7b8d9f;font-size:10px;line-height:1.4;margin:5px 0 0}.error{color:var(--red);font-size:10px;min-height:14px;margin:4px 0 0}.rule{border:0;border-top:1px solid var(--line);margin:21px 0}.trap{background:#fff7e6;color:#745318;border-radius:11px;padding:12px 13px;font-size:11px;line-height:1.55;margin-top:17px}.trap b{display:block;margin-bottom:3px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:10px;min-height:43px;padding:0 15px;font-weight:800;font-size:12px;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#edf3f7;color:#315069;border:1px solid #dce5ec}button:disabled{opacity:.5;cursor:not-allowed}.result{padding:21px 22px;min-height:300px}.empty{min-height:250px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px}.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}.status{border-radius:12px;padding:14px 15px;margin-bottom:14px;font-size:12px;line-height:1.5}.status b{display:block;font-size:14px;margin-bottom:3px}.ok{background:#e8f7f0;color:#155d47}.bad{background:#fff0f0;color:#982f3a}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{border:1px solid var(--line);border-radius:12px;padding:13px}.metric:first-child{grid-column:1/-1;background:#f0f8fa;border-color:#cfe6ed}.mlabel{font-size:10px;color:var(--muted);font-weight:750;margin-bottom:6px}.value{font-size:27px;font-weight:850;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.value small{font-size:11px;color:var(--muted)}.meter{height:8px;background:#e6edf2;border-radius:10px;overflow:hidden;margin:12px 0 5px}.fill{height:100%;background:var(--green)}.fill.over{background:var(--red)}.metertext{display:flex;justify-content:space-between;font-size:9px;color:var(--muted)}h3{font-size:13px;margin:20px 0 8px}table{width:100%;border-collapse:collapse;font-size:11px}td{padding:9px 0;border-bottom:1px solid #edf1f4}td:first-child{color:var(--muted);padding-right:10px}td:last-child{text-align:right;font-weight:750}.diagram{margin-top:15px;padding:12px;border:1px solid var(--line);border-radius:12px}.diagram svg{width:100%;height:auto;max-height:175px}.source{font-size:10px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere;margin:10px 0}.save{border-top:1px solid var(--line);margin-top:17px;padding-top:16px}.save p{font-size:10px;line-height:1.5;color:var(--muted)}.save-row{display:flex;gap:8px}.save-row input{font-size:11px;min-width:0}.save-row button{white-space:nowrap}.msg{font-size:10px;color:var(--muted);min-height:15px;margin-top:7px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.tile{background:#eaf1f5;border-radius:12px;padding:14px}.tile b{font-size:11px;display:block;margin-bottom:5px}.tile span{font-size:10px;line-height:1.5;color:#61768a}footer{border-top:1px solid var(--line);margin-top:28px;padding-top:15px;color:#718497;font-size:10px;line-height:1.5}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}@media(max-width:560px){main{padding:25px 14px}.fields,.tiles{grid-template-columns:1fr}.field.full{grid-column:auto}.body,.result{padding:17px}.head{padding:17px}.save-row{flex-direction:column}.save-row button{width:100%}header{align-items:flex-start}.subtop{max-width:140px}}
+</style>
+</head>
+<body>
+<header><div class="brand">≈ ГИДРОКОНТРОЛЬ</div><div class="subtop">Инженерный помощник<br>Основы применения ИИ и нейронных сетей</div></header>
+<main>
+<div class="eyebrow">Блок I · Мосты и гидрология</div>
+<h1>Скорость потока<br>и укрепление русла</h1>
+<p class="intro">Расчёт средней скорости воды по живому поперечному сечению русла и сравнение с допускаемой скоростью для принятого грунта.</p>
+<div class="variant">ВАРИАНТ 05 · БОЛГОВА ЕЛИЗАВЕТА</div>
+<div class="grid">
+<section class="card">
+<div class="head"><h2>Исходные данные</h2><span class="step">01 / ВВОД</span></div>
+<div class="body">
+<form id="f" novalidate>
+<div class="section">Расход воды</div>
+<div class="fields">
+<div class="field full"><label for="q">Расчётный расход Q <span class="unit">м³/с</span></label><input id="q" inputmode="decimal" placeholder="Например, 4,8"><p class="error" id="q-e"></p></div>
+</div>
+<hr class="rule">
+<div class="section">Геометрия живого сечения</div>
+<div class="fields">
+<div class="field"><label for="B">Ширина по урезу B <span class="unit">м</span></label><input id="B" inputmode="decimal" placeholder="Например, 5,0"><p class="error" id="B-e"></p></div>
+<div class="field"><label for="b">Ширина дна b <span class="unit">м</span></label><input id="b" inputmode="decimal" placeholder="Например, 3,0"><p class="error" id="b-e"></p></div>
+<div class="field full"><label for="h">Средняя глубина h <span class="unit">м</span></label><input id="h" inputmode="decimal" placeholder="Например, 2,0"><p class="hint">Модель русла — трапецеидальное поперечное сечение.</p><p class="error" id="h-e"></p></div>
+</div>
+<hr class="rule">
+<div class="section">Грунт и нормативная проверка</div>
+<div class="fields">
+<div class="field full"><label for="vlim">Допускаемая скорость Vдоп <span class="unit">м/с</span></label><input id="vlim" inputmode="decimal" placeholder="Введите по нормативному источнику"><p class="hint">Предел зависит от грунта и условий потока. Не используйте случайное число.</p><p class="error" id="vlim-e"></p></div>
+<div class="field full"><label for="soil">Грунт и источник значения Vдоп <span class="unit">обязательно</span></label><input id="soil" maxlength="180" placeholder="Тип грунта; таблица/методика, пункт…"><p class="error" id="soil-e"></p></div>
+</div>
+<div class="trap"><b>Граничная ловушка варианта №5</b>Не подставляйте площадь зеркала воды или площадь плана вместо площади живого поперечного сечения. Программа вычисляет Aжив = h × (B + b) / 2 из геометрии русла.</div>
+<div class="actions"><button class="primary" type="submit">Рассчитать скорость →</button><button class="secondary" type="button" id="demo">Тестовый пример</button></div>
+</form>
+</div>
+</section>
+<section class="card">
+<div class="head"><h2>Результаты расчёта</h2><span class="step">02 / АНАЛИЗ</span></div>
+<div class="result" id="out" aria-live="polite"><div class="empty"><div><b>Расчёт ещё не выполнен</b>Заполните исходные данные и нажмите «Рассчитать скорость».</div></div></div>
+</section>
+</div>
+<div class="tiles">
+<div class="tile"><b>Формула скорости</b><span>Vср = Q / Aжив. Расход делится на площадь поперечного сечения перпендикулярно потоку.</span></div>
+<div class="tile"><b>Критерий</b><span>При Vср ≤ Vдоп проверяемое условие выполняется. При превышении следует рассмотреть укрепление русла.</span></div>
+<div class="tile"><b>Назначение</b><span>Учебная предварительная проверка. Она не заменяет полный гидравлический расчёт мостового перехода.</span></div>
+</div>
+<footer>Нормативная основа задания: СП 35.13330.2011 «Мосты и трубы», п. 5.27. Допускаемая скорость вводится пользователем по подходящему источнику для конкретного грунта. Болгова Елизавета · Вариант 05.</footer>
+</main>
+<script>
+"use strict";
+const limits={q:1000000,B:10000,b:10000,h:1000,vlim:100};
+let last=null;
+const el=id=>document.getElementById(id);
+function n(id,label){
+ const raw=el(id).value.trim().replace(/\s/g,"");let value=NaN,error="";
+ if(!raw)error="Поле обязательно.";
+ else if(!/^[+]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?$/.test(raw))error="Введите число, а не текст.";
+ else {value=Number(raw.replace(",", "."));if(!Number.isFinite(value))error="Число слишком велико.";else if(value<=0)error="Значение должно быть больше нуля.";else if(value>limits[id])error="Слишком большое значение. Проверьте единицы измерения.";}
+ el(id).setAttribute("aria-invalid",error?"true":"false");el(id+"-e").textContent=error;return error?null:value;
+}
+function fmt(v,d=3){return new Intl.NumberFormat("ru-RU",{maximumFractionDigits:d}).format(v);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function reset(){last=null;el("out").innerHTML='<div class="empty"><div><b>Проверьте исходные данные</b>Исправьте поля, отмеченные красным. Расчёт не выполнен.</div></div>';}
+function draw(B,b,h){
+ const x1=43,x2=277,y1=31,y2=139,ratio=Math.max(.18,Math.min(.95,b/B)),span=(x2-x1)*ratio,l=160-span/2,r=160+span/2;
+ return '<svg viewBox="0 0 320 170" role="img" aria-label="Трапецеидальное живое сечение"><path d="M '+x1+' '+y1+' L '+l+' '+y2+' L '+r+' '+y2+' L '+x2+' '+y1+' Z" fill="#9bdde7" fill-opacity=".7" stroke="#176b87" stroke-width="2"/><path d="M '+x1+' 16 H '+x2+' M '+x1+' 12 V 20 M '+x2+' 12 V 20" stroke="#526a7c"/><path d="M '+l+' 151 H '+r+' M '+l+' 147 V 155 M '+r+' 147 V 155" stroke="#526a7c"/><text x="160" y="11" text-anchor="middle" fill="#526a7c" font-size="10">B='+fmt(B,2)+' м</text><text x="160" y="166" text-anchor="middle" fill="#526a7c" font-size="10">b='+fmt(b,2)+' м</text><text x="160" y="90" text-anchor="middle" fill="#14546b" font-size="12" font-weight="bold">Живое сечение</text><text x="14" y="88" fill="#526a7c" font-size="10" transform="rotate(-90 14 88)">h='+fmt(h,2)+' м</text></svg>';
+}
+function calc(){
+ const q=n("q","Q"),B=n("B","B"),b=n("b","b"),h=n("h","h"),vlim=n("vlim","Vдоп");
+ const soil=el("soil").value.trim();el("soil-e").textContent=soil?"":"Укажите грунт и источник значения.";el("soil").setAttribute("aria-invalid",soil?"false":"true");
+ if([q,B,b,h,vlim].some(x=>x===null)||!soil){reset();return;}
+ if(B<b){el("B").setAttribute("aria-invalid","true");el("B-e").textContent="Ширина по урезу B не может быть меньше ширины дна b.";reset();return;}
+ const A=h*(B+b)/2,V=q/A,over=V>vlim,ratio=100*V/vlim,required=q/vlim,deficit=Math.max(0,required-A),reserve=100*(vlim-V)/vlim;
+ if(!Number.isFinite(A)||!Number.isFinite(V)||A<=0){reset();return;}
+ last={q,B,b,h,vlim,soil,A,V};
+ el("out").innerHTML='<div class="status '+(over?"bad":"ok")+'"><b>'+(over?"Требуется укрепление русла":"Проверяемое условие выполнено")+'</b>'+(over?"Средняя скорость превышает допускаемую для указанного грунта. Рассмотрите укрепление русла и/или изменение гидравлического решения.":"Скорость не превышает введённую допускаемую. По этому критерию укрепление не требуется; другие проверки выполняются отдельно.")+'</div>'+
+ '<div class="metrics"><div class="metric"><div class="mlabel">Средняя скорость Vср</div><div class="value">'+fmt(V)+' <small>м/с</small></div><div class="meter"><div class="fill '+(over?"over":"")+'" style="width:'+Math.min(100,ratio)+'%"></div></div><div class="metertext"><span>0 м/с</span><span>'+fmt(ratio,1)+'% от допускаемой</span><span>'+fmt(vlim)+' м/с</span></div></div>'+
+ '<div class="metric"><div class="mlabel">Площадь живого сечения</div><div class="value">'+fmt(A)+' <small>м²</small></div></div><div class="metric"><div class="mlabel">Допускаемая скорость</div><div class="value">'+fmt(vlim)+' <small>м/с</small></div></div></div>'+
+ '<h3>Ход вычислений</h3><table><tr><td>Aжив = h × (B + b) / 2</td><td>'+fmt(A)+' м²</td></tr><tr><td>Vср = Q / Aжив</td><td>'+fmt(q)+' / '+fmt(A)+' = '+fmt(V)+' м/с</td></tr><tr><td>Aтр = Q / Vдоп</td><td>'+fmt(required)+' м²</td></tr><tr><td>'+(over?"Недостающая площадь":"Запас по скорости")+'</td><td>'+(over?fmt(deficit)+" м²":fmt(Math.abs(reserve),1)+"%")+'</td></tr></table>'+
+ '<div class="diagram"><b style="font-size:11px">Схема живого сечения</b>'+draw(B,b,h)+'</div><p class="source"><b>Грунт и источник Vдоп:</b> '+esc(soil)+'. Значение введено пользователем, автоматически не выбиралось.</p>'+
+ '<div class="save"><h3>Сохранение в Google Sheets</h3><p>Вставьте URL развёрнутого веб-приложения Apps Script (оканчивается на /exec). Код — в файле Code.gs.</p><div class="save-row"><input id="url" type="url" placeholder="https://script.google.com/macros/s/.../exec" aria-label="URL Apps Script"><button class="primary" id="save" type="button">Сохранить</button></div><div class="msg" id="msg" role="status">Сначала разверните Apps Script для своей таблицы.</div></div>';
+ el("save").addEventListener("click",save); 
+}
+async function save(){
+ if(!last)return;const url=el("url").value.trim(),msg=el("msg"),btn=el("save");
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[^\s]+\/exec$/.test(url)){msg.textContent="Введите URL Apps Script, заканчивающийся на /exec.";return;}
+ const payload={variant:"05",student:"Болгова Елизавета",toolName:"Скорость потока и укрепление русла",inputs:{flow_m3_s:last.q,top_width_m:last.B,bottom_width_m:last.b,mean_depth_m:last.h,allowable_speed_m_s:last.vlim,soil_and_source:last.soil,live_area_m2:last.A},results:{average_speed_m_s:last.V,allowable_speed_m_s:last.vlim,condition_passed:last.V<=last.vlim,required_area_m2:last.q/last.vlim},conclusion:last.V<=last.vlim?"Проверяемое условие по средней скорости выполнено":"Требуется рассмотреть укрепление русла или изменение гидравлического решения",warnings:"Учебная предварительная проверка; не заменяет полный расчёт мостового перехода."};
+ btn.disabled=true;msg.textContent="Передаю запрос…";
+ try{await fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});msg.textContent="Запрос передан. Проверьте таблицу: должна появиться новая строка. Ответ Apps Script браузер прочитать не может из-за CORS.";}
+ catch(e){msg.textContent="Не удалось отправить запрос. Проверьте URL, интернет и публикацию Apps Script.";}finally{btn.disabled=false;}
+}
+el("f").addEventListener("submit",e=>{e.preventDefault();calc();});
+["q","B","b","h","vlim","soil"].forEach(id=>el(id).addEventListener("input",()=>{if(last)reset();el(id).setAttribute("aria-invalid","false");el(id+"-e").textContent="";}));
+el("demo").addEventListener("click",()=>{el("q").value="4,8";el("B").value="5,0";el("b").value="3,0";el("h").value="2,0";el("vlim").value="0,8";el("soil").value="ТЕСТОВОЕ ЗНАЧЕНИЕ 0,8 м/с — заменить значением для фактического грунта";calc();});
+</script>
+</body></html>
